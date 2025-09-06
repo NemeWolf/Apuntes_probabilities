@@ -1,0 +1,520 @@
+\documentclass[12pt,a4paper]{book}
+
+% ----------------------------------
+% Paquetes
+% ----------------------------------
+\usepackage[spanish]{babel}     
+\usepackage[utf8]{inputenc}     
+\usepackage[T1]{fontenc}        
+\usepackage{amsmath, amssymb}   
+\usepackage{graphicx}           
+\usepackage{hyperref}           
+\usepackage{geometry}           
+\geometry{margin=2.5cm}
+\usepackage{fancyhdr}           
+\usepackage{enumitem}           
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+% ----------------------------------
+% Configuración de encabezados/pies
+% ----------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+
+% ----------------------------------
+% Portada
+% ----------------------------------
+\title{
+    \vspace{2cm}
+    \Huge \textbf{Apuntes de Probabilidades para Machine Learning} \\
+    \vspace{0.5cm}
+    \Large \textit{Plan de estudio de 4 semanas} \\
+    \vspace{2cm}
+    \includegraphics[width=0.3\textwidth]{frog.jpg} % Logo opcional
+    \vfill
+}
+\author{\Large Nehemías Rivera}
+\date{\today}
+
+% ----------------------------------
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\newpage
+
+\mainmatter
+
+% ==================================
+\chapter{Introducción a la probabilidad y a las distribuciones de probabilidad}
+% ==================================
+
+\section{Lección 1: Introducción a la probabilidad}
+\subsection{Qué es la probabilidad}
+
+Medida de que tan probable es un evento $E$ dentro de un espacio muestral. Un evento $E$ son las muestras que interesan de un espacio muestral, y el espacio muestral es el conjunto de muestras totales.
+
+\begin{equation}
+    P(Event)=\frac{Event}{Samples Space}
+\end{equation}
+
+Un experimento es un proceso cualquiera que produce un resultado incierto. Por ejemplo al lanzar una moneda tres veces es un experimento, y podemos preguntarnos cual es la probabilidad de que salga cara en los tres lanzamientos. Para esto debemos encontrar dentro del abanico de resultados posibles en el experimentos (espacio muestral) los resultados que nos interesen (evento).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.25\linewidth]{Semana01/coin_example01.png}
+    \caption{Resultados posibles tras lanzar tres monedas}
+    \label{fig:coin_example01}
+\end{figure}
+
+Se puede encontrar que tras los tres lanzamientos hay $8$ resultados posibles, y de ese resultado nos interesa solamente 1 (Cara - Cara - Cara). 
+
+\begin{equation}
+    P(C-C-C) = \frac{1}{8} = 0.125
+\end{equation}
+
+\subsection{Complemento de un evento}
+
+El complemento se puede entender como la probabilidad de que NO ocurra un evento. Se conoce como la \textbf{regla del complemento}, y establece que el complemento de $A$ es $A'$, y la probabilidad de que $A$ no ocurra es $P(A')$.
+
+\begin{equation}
+    P(A') = 1 - P(A)
+\end{equation}
+
+A veces es más útil pensar en el complemento para resolver un problema.
+
+\subsection{Eventos conjuntos y disjuntos (Suma de probabilidades)}
+
+Las probabilidades de eventos se pueden sumar, pero la forma de hacerlo depende si son eventos disjuntos o conjuntos. Para ambos casos hay una forma de sumar probabilidades, sin embargo, finalmente se muestra una manera de generalizar ambas formas. 
+
+Los \textbf{eventos disjuntos} son eventos que ocurren por separado dentro de un mismo espacio muestral, es decir, son eventos que no comparten muestras. La suma de probabilidades de eventos disjuntos se conoce como \textit{Unión} ($\cup$), y se puede entender como la probabilidad de que ocurra un evento $A$ O de que ocurra un evento $B$ ($OR$). Como son eventos que no comparten muestras se pueden sumar directamente. 
+
+\begin{equation}
+    P(A\cup B) = P(A) + P(B) 
+\end{equation}
+
+En cambio, los \textbf{eventos conjuntos} son eventos que comparten muestras del espacio muestral, y por lo tanto ocurren al mismo tiempo. En este caso no se puede sumar directamente, ya que hay un solapamiento con las muestras compartidas que causaria que dichas muestras se sumen dos veces. Estas muestras compartidas se conocen como \textit{Intersección} ($\cap$), y la probabilidad de esta se puede entender como la probabilidad de que ocurra un evento $A$ Y un evento $B$ ($AND$). 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.75\linewidth]{Semana01/disjoint_joint_event.png}
+	\caption{Visualización de espacio muestral con eventos disjuntos, complemento y eventos conjuntos}
+	\label{fig:disjoint_joint}
+\end{figure}
+
+Para calcular la unión de eventos conjuntos se deben sumar los eventos y restar su intersección, y lo mismo aplica para sus probabilidades.
+
+\begin{equation}
+	P(A\cup B) = P(A) + P(B) - P(A\cap B)
+\end{equation}
+
+Por ejemplo, tenemos que de 10 niños $7$ juegan futbol ($A$), $5$ juegan basketaball ($B$) y $4$ juegan ambas ($A\cap B$). Si se calcula la union de los niños que juegan futbol y de los que juegan basketball como si fueran eventos disjuntos se tendria que $A\cup B) = 12$, lo cual es incorrecto debido a que solo hay 10 niños. En cambio, si calculamos $A\cup B$ como si fueran eventos conjuntos y restamos la intersección $A\cap B$ tenemos que $A\cup B) = 8$. Ahora, si se presta atención a los eventos disjuntos (eventos que no comparten muestras) se puede notar que la intersección entre ellos siempre es $0$, por lo tanto la formula anterior sería valida tanto para eventos disjuntos y conjuntos.
+
+
+\subsection{Independencia}
+
+Se dice que dos eventos son independientes cuando la ocurrencia de uno no modifica la probabilidad de ocurrencia del otro. Este supuesto es común en problemas de probabilidad, ya que facilita los cálculos.
+
+Por ejemplo, sacar una carta al azar de una baraja estándar es un evento independiente, pues saber que una carta sea roja no cambia la probabilidad de que la misma carta sea una figura. En cambio, una décima jugada de ajedrez es un evento dependiente, ya que las jugadas anteriores condicionan las posibilidades actuales.
+
+De forma general, la probabilidad de que ocurran simultáneamente dos eventos $A$ y $B$ (su intersección) se calcula mediante la \textbf{regla del producto}:
+
+\begin{equation}
+	P(A \cap B) = P(A) \cdot P(B \mid A)
+	\label{eq:product_rule}
+\end{equation}
+
+donde $P(B \mid A)$ representa la probabilidad de que ocurra $B$ dado que $A$ ya ha ocurrido.
+
+Cuando los eventos $A$ y $B$ son independientes, se cumple que $P(B\mid A) = P(B)$, y la fórmula general se simplifica a:
+
+\begin{equation}
+	P(A \cap B) = P(A) \cdot P(B)
+\end{equation}
+
+La intuición detrás de esta fórmula es que podemos imaginar el espacio muestral como un rectángulo que contiene todos los casos posibles. Cada evento corresponde a una región dentro de ese espacio. La intersección $P(A\cap B)$ es la zona donde ambas regiones se solapan, y su “área” relativa representa la probabilidad de que ambos eventos ocurran a la vez. En nuestro ejemplo de cartas, $P(R)$ es la porción del rectángulo ocupada por las cartas rojas y $P(F)$ la fracción ocupada por las figuras. La región común $P(R\cap F)$ es la proporción de cartas que son rojas y figuras, y para eventos independientes su área se obtiene multiplicando ambas proporciones.  
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1]
+	
+	% Rectángulo total (espacio muestral)
+	\draw[thick] (0,0) rectangle (10,4);
+	
+	% Rojas (mitad izquierda)
+	\fill[pattern=north east lines, pattern color=red!70] (0,0) rectangle (5,4);
+	
+	% Figuras (franja inferior)
+	\fill[pattern=dots, pattern color=blue!70] (0,0) rectangle (10,2);
+	
+	% Intersección R ∩ F (se sobrepone)
+	\fill[pattern=crosshatch, pattern color=green!60] (0,0) rectangle (5,2);
+	
+	% Líneas divisorias
+	\draw[thick] (5,0) -- (5,4); % divide rojas y negras
+	\draw[thick] (0,2) -- (10,2); % divide figuras y no figuras
+	
+	% Etiquetas de proporciones
+	\node at (2.5,3) {$P(R \cap F') = \frac{20}{52}$};
+	\node at (7.5,3) {$P(R' \cap F')= \frac{20}{52}$};
+	\node at (2.5,1) {\shortstack{$P(R \cap F) = P(R) \cdot P(F)$ \\ $P(R \cap F) = \frac{6}{52}$}};
+
+	\node at (7.5,1) {$P(R' \cap F) = \frac{6}{52}$};
+	
+	% Títulos de cada eje
+	\node at (2.5,4.4) {Rojas ($P(R)=\frac{1}{2}$)};
+	\node at (7.5,4.4) {Negras ($P(R')=\frac{1}{2}$)};
+	
+	\node[rotate=90] at (-0.8,1) {\shortstack{Figuras\\$P(F)=\frac{12}{52}$}};
+	\node[rotate=90] at (-0.8,3) {\shortstack{No figuras\\$P(F')=\frac{40}{52}$}};
+	
+	% Leyenda
+	\begin{scope}[shift={(11,2)}]
+		\draw[thick] (0,1.2) rectangle (0.6,1.8);
+		\fill[pattern=north east lines, pattern color=red!70] (0,1.2) rectangle (0.6,1.8);
+		\node[right] at (0.7,1.5) {Cartas rojas};
+		
+		\draw[thick] (0,0.4) rectangle (0.6,1.0);
+		\fill[pattern=dots, pattern color=blue!70] (0,0.4) rectangle (0.6,1.0);
+		\node[right] at (0.7,0.7) {Figuras};
+		
+		\draw[thick] (0,-0.4) rectangle (0.6,0.2);
+		\fill[pattern=crosshatch, pattern color=green!60] (0,-0.4) rectangle (0.6,0.2);
+		\node[right] at (0.7,-0.1) {Intersección $R \cap F$};
+	\end{scope}	
+\end{tikzpicture}
+\caption[Visualización del espacio muestral de 52 cartas]{Visualización del espacio muestral de 52 cartas con patrones para rojas, figuras y su intersección.}
+\label{fig:espacio_muestral}
+\end{figure}
+
+\subsection{Probabilidad condicional}
+
+La probabilidad condicional es la probabilidad de que ocurra un evento $A$ dado que ocurrió otro evento $B$, y se denota por $P(A \mid B)$. Esto se puede entender como una reducción de los casos posibles en el espacio muestral, dado a que se brinda mayor información al haber ocurrido $B$, por lo que, $P(A \mid B)$ es la probabilidad de $A$ en un espacio muestral donde ocurre $B$ (más reducido).
+
+\begin{equation}
+	P(A \cap B) = P(A) \cdot P(B \mid A)
+\end{equation}
+
+Si se presta atención a la formula general de la regla del producto dada por \eqref{eq:product_rule}, se puede notar que una intersección se calcula en base a un primero evento ($A$), y un segundo evento dado el primero ($B\mid A$), es decir, es necesario que el primer evento $A$ sea dado para poder realizar el cálculo de $P(A\cap B)$. Por otro lado, también es util notar que $P(A\cap B)$ es una probabilidad que considera todo en todo el espacio muestral del experimento, así lo es $P(A)$ también, pero no $P(B\mid A)$, ya que la probabilidad condicional reduce los casos posibles a una porción específica del espacio muestral donde ocurre $A$. Por lo que, si $P(B\mid A) = 0.8$, no se refiere a que $B$ tiene una probabilidad de $0.8$, sino que dentro de los casos donde ocurre $A$, el $0.8$ es $B$. Por ende, en el cálculo de la intersección con la regla del producto, $P(B\mid A)$ indica la proporción de $B$, y al saber $P(A)$ se puede calcular esa proporción respecto a todo el espacio muestral.
+
+Una forma de poder identificar si dos eventos son independientes es comparando la probabilidad condicional dado un evento y el complemento del mismo evento.
+
+\begin{equation}
+	P(B\mid A) = P(B\mid A')
+\end{equation}
+
+Si no son iguales son eventos dependientes, debido a que el cambio del evento dado $A$ por $A'$ tuvo un efecto en las probabilidades de $B$. Esto se puede ver desarrollado de la siguiente forma usando la fórmula de la \textbf{Probabilidad Todal}:
+
+\begin{equation}
+	P(B) = P(A) \cdot P(B\mid A) + P(A') \cdot P(B\mid A')
+\end{equation}
+
+Si $P(B\mid A) = P(B\mid A')$ se puede factorizar.
+
+\begin{equation}
+	P(B) = k \cdot (P(A) + P(A'))
+\end{equation}
+
+La unión de una probabilidad de un evento con la de su complemento siempre dá $1$, por lo que:
+
+
+\begin{equation}
+	P(B) = P(B\mid A) = P(B\mid A')
+\end{equation}
+
+Así, se confirma la condición de independencia para dos eventos.
+
+\subsection{Teorema de Bayes}
+
+El teorema de bayes es una formulación matemática que permite calcular una probabilidad condicional. Su formulación es la siguiente:
+
+\begin{equation}
+	P(A\mid B) = \frac{P(A\cap B)}{P(B)}
+\end{equation}
+
+Si se presta atención, no deja de seguir la lógica del cálculo de probabilidades $P(\shortstack{Evento}) = \shortstack{Evento} \setminus \shortstack{Espacio Muestral}$, solo que es necesario conocer las intersecciones respectivas.
+
+\begin{equation}
+	P(\shortstack{A dado B}) = \frac{\shortstack{Evento A y Evento B}}{\shortstack{Evento B}}
+\end{equation}
+ 
+Esta formulación viene de la regla del producto.
+
+\begin{equation}
+	P(A \cap B) = P(B \cap A)
+\end{equation}	
+\begin{equation}
+	P(A \cap B) = P(B) \cdot P(A \mid B)
+\end{equation}	
+\begin{equation}
+	P(A\mid B) = \frac{P(A \cap B)}{P(B)}	
+\end{equation}
+
+Sin embargo $P(B)$ no siempre es conocido, por lo que, usando la fórmula de la Probabilidad Total se puede escribir como
+
+\begin{equation}
+	P(B) = P(A\cap B) + P(A'\cap B)
+\end{equation}
+
+Debido a que $P(A\cap B)$ y $P(A'\cap B)$ son disjuntos se puede calcular la unión de los dos para obtener $P(B)$. Si remplazamos se obtiene que:
+
+\begin{equation}
+	P(A\mid B) = \frac{P(A\cap B)}{P(A\cap B)+P(A'\cap B)}
+\end{equation}
+
+La formulación puede desarrolarse más aún usando la regla del producto:
+
+\begin{equation}
+	P(A\mid E) = \frac{P(A)\cdot P(B\mid A)}{ P(A)\cdot P(B\mid A) + P(A')\cdot P(B\mid A')}
+\end{equation}
+
+Así, se puede calcular $P(A\mid B)$ sin conocer $P(B)$, caso muy común en la recolección de datos, donde solo se tiene acceso a $P(B\mid A')$ y $P(B\mid A')$.
+
+\subsection{Prior y Posterior}
+
+La probabilidad prior es la probabilidad original que se puede calcular sin saber nada más que el evento. Es la creencia o el conocimiento sobre un evento que hay antes de considerar cualquier nueva evidencia. Es el punto de partida, que sirve como creencia inicial. 
+
+\begin{equation}
+	Prior \rightarrow P(A)
+\end{equation}
+
+Dado un evento/evidencia $E$ (nueva información), se puede conocer la probabilidad posterior. La probabilidad posterior es la creencia o conocimiento actualizado sobre un evento después de haber considerado la nueva evidencia.
+
+\begin{equation}
+	Posterior \rightarrow P(A\mid B)
+\end{equation}
+
+El teorema de bayes  es un puente que permite viajar desde una creencia inicial (Prior) hasta la creencia actualizada (Posterior). 
+
+\subsection{Bayes ingenuo (Naive Bayes)}
+
+El modelo Bayes ingenuo es un clasificador probabilístico basado en el Teorema de Bayes. Su principal función es simplificar el cálculo de la probabilidad posterior cuando una evidencia se compone de una intersección múltiples eventos. Para esto, se asume que los eventos de la intersección son independientes.
+
+Suponiendo que la evidencia $E$ es una intersección de eventos $w_1 \cap w_2 ... \cap w_k$ y su busca calcular el posterior de $P(A)$ dado $E$.
+
+
+\begin{equation}
+	P(A\mid E) = \frac{P(A) \cdot P(E\mid A)}{P(A) \cdot P(E\mid A) + P(A') \cdot P(E\mid A')}
+\end{equation}
+
+\begin{equation}
+	P(A\mid E) = \frac{P(A) \cdot P(w_1 \cap w_2 \cap ... w_k\mid A)}{P(A) \cdot P(w_1 \cap w_2 \cap ... w_k\mid A) + P(A') \cdot P(w_1\cap w_2 \cap ... w_k\mid A')}
+\end{equation}
+
+El cálculo se vuelve complejo, sobre todo si no ocurren todos los eventos a la vez ($w_1 \cap w_2 ... \cap w_k$), ya es una condición muy específica que puede no ser observada en los datos, y podría dar de forma erronea un resultado de $0$, lo cual es conocido como el problema de frecuencia cero. Para poder estimar un resultado se opta por una \textbf{suposición ingenua}, donde asume que los eventos $w_1, w_2, ..., w_k$ son independientes. Esto se considera ingenuo porque en la realidad probablemente la precencia de un evento $w_1$ si influye en la probabilidad de la precencia de $w_2$, pero se asume que no para simplificar cálculos.
+
+\begin{equation}
+	 P(w_1 \cap w_2 \cap ... w_k) = P(w_1) \cdot P(w_2) ... \cdot P(w_k)
+\end{equation}
+
+Al suponer independencia las matemáticas son más fáciles, y solo requiere que los eventos sucedan por separado, lo cual puede ser mucho más probable y solventa en parte el problema de frecuencia cero (aunque se puede solventar mejor integrando el Suavizado de Laplace). 
+
+\begin{equation}
+	P(w_1 \cap w_2 \cap ... w_k\mid A) = P(w_1 \mid A) \cdot P(w_2 \mid A)  ... \cdot P(w_k \mid A)
+\end{equation}
+
+\begin{equation}
+	P(w_1 \cap w_2 \cap ... w_k\mid A') = P(w_1 \mid A') \cdot P(w_2 \mid A') ... \cdot P(w_k \mid A')
+\end{equation}
+
+Y el cálculo del posterior queda estimado como
+
+\begin{equation}
+	P(A\mid E) = \frac{P(A) \cdot P(w_1 \mid A) ... \cdot P(w_k \mid A)}{P(A) \cdot P(w_1 \mid A) ... \cdot P(w_k \mid A) + P(A') \cdot P(w_1 \mid A') ... \cdot P(w_k \mid A')}
+\end{equation}
+
+\section{Lección 2: Distribuciones de probabilidad}
+
+\subsection{Variables aleatorias}
+
+Una variable aleatoria es una regla que asigna un valor numérico a cada posible resultado de un experimento aleatorio. Si $X$ es la variable aleatoria, podemos buscar la probabilidad de que $X$ tome un valor específico $x$, lo que se escribe como $P(X=x)$. La suma de las probabilidades para todos los valores posibles de $X$ debe ser $1$.
+
+Los valores posibles y sus probabilidades pueden ser visualizados en un histograma, lo que en escencia sería, el mapa completo que  describe la variable aleatoria. En el eje horizontal se colocan todos los valores $x$ que $X$ puede tomar, y el eje vertical representa la probabilidad $P(X=x)$ para cada uno de los valores.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.75\linewidth]{Semana01/histogram_ex.png}
+	\caption{Histograma de variable aleatoria $X$, donde $X$ representa el número de veces que sale cara en $10$ lanzamientos de una moneda. $P(X=0)$ y $P(X=10)$ son los valores menos probables ya que en $10$ lanzamientos no saldría cara ninguna vez o todas la veces. $P(X=5)$ es el valor más probable porque es la mitad de los lanzamientos, y la probabilidad de cara es $P(C)=0.5$.}
+	\label{fig:hisogram_ex}
+\end{figure}
+
+Las variables aleatorias pueden ser discretas, donde $X$ solo puede tomar un número contable de valores, aunque no significa que sea finito. Y pueden ser continuas, donde toma un número infinitos de valores y estos son tomados dentro de un intervalo.
+
+\subsection{Distribuciones de probabilidad (Discretas y Continuas)}
+
+Una distribución de probabilidad es un "mapa" que describe una variable aleatoria. Muestra todos los valores que la variable puede tomar y la probabilidad exacta de que tome cada uno de esos valores. La suma de todas las probabilidades siempre debe ser 1. No es más que una lista con los valores posibles de una variable aleatoria y sus probabilidades respectivas dado un experimento.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{c c}
+		\hline
+		\textbf{\(X\)} & \textbf{\(P(X=x)\)} \\ \hline
+		$0$ & $P(X=0)=0.10$ \\
+		$1$ & $P(X=1)=0.25$ \\
+		$2$ & $P(X=2)=0.30$ \\
+		$3$ & $P(X=3)=0.20$ \\
+		$4$ & $P(X=4)=0.15$ \\ \hline
+	\end{tabular}
+	\caption{Ejemplo de distribución de probabilidad de X}
+\end{table}
+
+\subsubsection{Distribuciones Discretas}
+
+Una distribución discreta describe una variable aleatoria discreta. Solo pueden tomar valores específicos, separados y contables. Este tipo de distribuciones se pueden graficar facilmente en un histograma como se vio anteriormente en la figura \ref{fig:hisogram_ex}. 
+
+En una distribución discreta, la probabilidad de cada variable viene dada por una \textbf{Función de Masa de Probabilidad} (PMF), la cual recibe $x$ y entrega la probabilidad exacta de $P(X=x)$. La intuición es pensar que cada variable aleatoria $X$ tiene un peso, el cual viene dado por su "masa" (Probabilidad). La función viende dada por $p_X(x)$,  donde $p_X(x)>= 0$ y $\sum p_X(x) = 1$.
+
+\begin{equation}
+	p_X(x)=P(X=x)
+\end{equation}
+
+
+Un tipo de distribución discreta es la \textbf{Distribución Binomial}. Si en un experimento donde el resultado solo puede describirse como éxito o fracaso, la distribución binomial busca modelar el número de $k$ éxitos en un número fijo de pruebas de experimento $n$, donde cada prueba es independiente y con misma probabilidad. La variable aleatoria de este tipo de distribuciones dependerá del número de pruebas. Si se realizan $n$ pruebas, la variable aleatoria $X$ podrá tomar valores de $0, 1, 2, ..., n$. Importante notar que para obtener las probabilidades de $X=k$ solo importa la cantidad total de formas en las que se pueden realizar $k$ éxitos. Por ejemplo, si dado un experimento, se busca $P(X=k)$ dado $n$ pruebas, se puede dar cuenta que hay más de una forma en que $X=k$ es posible, por ejemplo, el evento $AB$ y $BA$, pero el orden no interesa, $AB=BA$, por lo que de todo el abanico de resultados posibles se contabilizan solamente las veces que $X=k$ sucede. Es decir, el número de formas de obtener $k$ éxitos en $n$ pruebas.
+
+%\textbf{Ejemplo:} Se define como experimento el lanzamiento de una moneda, donde cara es éxito y sello es fracaso. Se establece como numero de pruebas $n=3$ lanzamientos, y $k=2$ como el número de éxitos. En el fondo, se esta preguntando ¿Cual es la probabilidad que de $3$ lanzamientos hayan $2$ éxitos?. Para responder esto hay que encontrar las formas en las que tras $3$ lanzamientos hayan $2$ caras. 
+
+
+Cuando $n$ es muy alto se vuelve complicado poder encontrar el número de combinaciones posibles en las que $X=k$, por lo que se vuelve un problema de combinatoria. El número de formas de obtener $k$ éxitos en $n$ pruebas se conoce como \textit{coeficiente binomial}.
+
+\begin{equation}
+	C(n,k) = \frac{n!}{k!(n-k)!} = \binom{n}{k} = \binom{n}{n-k}
+\end{equation}
+
+En esta expresión, $n!$ representa el número total de formas en que se podría ordenar los $n$ resultados si todos fueran distintos. Sin embargo, esta forma de calcular considera que estas formas tiene ordenes repetidos ($AB\neq BA$). Donde $n!$ representa el número total de formas en que se podría ordenar los $n$ resultados si todos fueran distintos. $k!$ representa el número de formas en que los $k$ éxitos podrían haberse ordenado entre sí. Y $(n-k)!$ representa el número de formas en que los $(n-k)$ fracasos podrían haberse ordenado entre sí. 
+\\
+\\
+Por ejemplo, cual es la probabilidad de que al lanzar $5$ ($n$) monedas $2$ ($k$) sean cara. Si se calcula $n!$ se obtiene el número de formas en las que se pueden ordenar las $5$ monedas, pero con ordenes "repetidos" ($AB\neq BA$). Notar que esto es solo un conteo, se asume que en cada permutación hay $2$ caras, pero si hubieran $3$ caras el número de permutaciones sería el mismo, solo cambiarían las permutaciones repetidas.
+
+\begin{equation}
+	C_1 - C_2 - S_1 - S_2 - S_3 \neq C_2 - C_1 - S_3 - S_2 - S_1 
+\end{equation} 
+
+En la igualdad anterior se comparan dos formas de ordenar las $5$ monedas. Según el conteo que se hace con $n!$ $C_1 - C_2$ no es igual a $C_2 - C1$, pero está mal porque las caras no són únicas. Se están repitiendo, en este caso $2$ veces, o lo mismo a $k!$. Al divir por $k!$ se están contando solo las permutaciones que se repiten $k!$ veces. Lo mismo sucede con los sellos, los fracasos. $(n-k)!$ cuenta el número de veces que se repiten las permutaciones de los sellos, lo que, si se piensa mas detenidamente, es lo mismo a el número de formas en las que $(n-k)$ fracasos se pueden ordenar. En este caso $3!=6$. Finalmente se obtiene que hay $10$ formas en las que pueden haber $2$ caras en $5$ lanzamientos. 
+\\
+\\ 
+Para obtener las probabilidades para cada valor de $k$ se usa la función PMF. Primero se debe conocer la probabilidad de éxito ($p$) y fracaso $1-p$. Dado el evento $X=k$, $k$: exitos en $n$ pruebas
+
+\begin{equation}
+	p_X(k) = \binom{n}{k} p^k (1-p)^{n-k}
+\end{equation}
+
+Con $p^k$ y $(1-p)^{n-k}$ se tiene la probabilidad de que ocurra una secuencia específica que contenga k éxitos y n-k fracasos (intersección), esto sería la probabilidad del un evento específico. Como se contabilizan todas las formas en que $X=k$ es posible, se debe hacer la unión de la probabilidad de todos los eventos en que hay $k$ éxitos. Pero eso es lo mismo a multiplicar la probabilidad individual por el número de veces que hay $k$ éxitos, es decir, multiplicar por el coeficiente binomial. Para la expresión anterior se dice que $X$ sigue una distribución binomial, y se puede expresar con la siguiente notación: $X\sim Binomial(n,p)$, donde $p$ es la probabilidad de éxito.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.75\linewidth]{Semana01/dist_binomial.png}
+	\caption{Histograma de distribución binomial}
+	\label{fig:bin_dist}
+\end{figure}
+
+\subsection{Distribución de Bernoulli}
+
+Una distribución de bernoulli describe un variable aleatoria donde hay solo dos resultados posibles, éxito o fracaso, y el experimento se realiza solo una vez. Si X=1 es éxito y X=0 es fracaso, $P(X=1) = p$ y $P(X=0)= 1-p$ describen la distribución de probabilidad.
+
+\subsubsection{Distribuciones Continuas}
+
+
+
+\subsection{Función de densidad de probabilidad}
+\subsection{Función de distribución acumulativa}
+\subsection{Distribución uniforme}
+\subsection{Distribución normal}
+\subsection{Distribución Chi-cuadrado}
+\subsection{Muestreo a partir de una distribución}
+
+% ==================================
+\chapter{Descripción de distribuciones de probabilidad y distribuciones de probabilidad con variables múltiples}
+% ==================================
+
+\section{Lección 3: Describir distribuciones}
+\subsection{Valor esperado}
+\subsection{Medidas de tendencia central}
+\subsection{Valor esperado de una función}
+\subsection{Suma de expectativas}
+\subsection{Varianza}
+\subsection{Desviación estándar}
+\subsection{Suma de gaussianos}
+\subsection{Normalizar una función}
+\subsection{Asimetría}
+\subsection{Curtosis}
+\subsection{Momentos de una distribución}
+\subsection{Cuantiles}
+\subsection{Gráficos de caja}
+\subsection{Visualización de datos: box-plots}
+\subsection{Estimación de densidad de núcleo}
+\subsection{Gráficos de violín}
+\subsection{Gráficos QQ}
+
+\section{Lección 4: Distribuciones de probabilidad con múltiples variables}
+\subsection{Distribución conjunta (discreta y continua)}
+\subsection{Distribución marginal}
+\subsection{Distribución condicional}
+\subsection{Covarianza de un conjunto de datos}
+\subsection{Matriz de covarianza}
+\subsection{Coeficiente de correlación}
+\subsection{Distribución gaussiana multivariante}
+
+% ==================================
+\chapter{Muestreo y estimación puntual}
+% ==================================
+
+\section{Lección 5: Población y muestra}
+\subsection{Población y muestra}
+\subsection{Media de la muestra}
+\subsection{Proporción de la muestra}
+\subsection{Varianza de la muestra}
+\subsection{Ley de los grandes números}
+\subsection{Teorema central del límite (discretas y continuas)}
+
+\section{Lección 6: Estimación de puntos}
+\subsection{Estimación de puntos}
+\subsection{Máxima verosimilitud (MLE)}
+\subsection{Regularización}
+\subsection{Estadística bayesiana}
+\subsection{MAP}
+\subsection{Actualización de priores}
+\subsection{Relación entre MAP, MLE y regularización}
+
+% ==================================
+\chapter{Intervalos de confianza y comprobación de hipótesis}
+% ==================================
+
+\section{Lección 7: Intervalos de confianza}
+\subsection{Intervalos de confianza}
+\subsection{Cambiar el intervalo}
+\subsection{Margen de error}
+\subsection{Pasos del cálculo}
+\subsection{Cálculo del tamaño de la muestra}
+\subsection{Diferencia entre confianza y probabilidad}
+\subsection{Desviación estándar desconocida}
+\subsection{Intervalos de confianza para la proporción}
+
+\section{Lección 8: Pruebas de hipótesis}
+\subsection{Definición de hipótesis}
+\subsection{Errores de tipo 1 y tipo 2}
+\subsection{Pruebas de cola derecha, cola izquierda y de dos colas}
+\subsection{Valor p}
+\subsection{Valores críticos}
+\subsection{Poder de una prueba}
+\subsection{Interpretación de resultados}
+\subsection{Distribución t}
+\subsection{Pruebas t}
+\subsection{Prueba de proporciones}
+\subsection{Prueba t de dos muestras}
+\subsection{Prueba de dos muestras para proporciones}
+\subsection{Prueba t pareada}
+
+% ==================================
+\backmatter
+\chapter*{Referencias}
+\begin{thebibliography}{9}
+\bibitem{murphy}
+Kevin P. Murphy, \textit{Machine Learning: A Probabilistic Perspective}, MIT Press, 2012.
+\bibitem{bishop}
+Christopher M. Bishop, \textit{Pattern Recognition and Machine Learning}, Springer, 2006.
+\end{thebibliography}
+
+\end{document}

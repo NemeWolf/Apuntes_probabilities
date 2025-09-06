@@ -1,0 +1,90 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Introducción a la probabilidad y a las distribuciones de probabilidad}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Lección 1: Introducción a la probabilidad}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Qué es la probabilidad}{1}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Complemento de un evento}{2}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Eventos conjuntos y disjuntos (Suma de probabilidades)}{2}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}Independencia}{3}{subsection.1.1.4}%
+\contentsline {subsection}{\numberline {1.1.5}Probabilidad condicional}{4}{subsection.1.1.5}%
+\contentsline {subsection}{\numberline {1.1.6}Teorema de Bayes}{4}{subsection.1.1.6}%
+\contentsline {subsection}{\numberline {1.1.7}Prior y Posterior}{5}{subsection.1.1.7}%
+\contentsline {subsection}{\numberline {1.1.8}Bayes ingenuo (Naive Bayes)}{6}{subsection.1.1.8}%
+\contentsline {section}{\numberline {1.2}Lección 2: Distribuciones de probabilidad}{6}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Variables aleatorias}{6}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Distribuciones de probabilidad (Discretas y Continuas)}{7}{subsection.1.2.2}%
+\contentsline {subsubsection}{Distribuciones Discretas}{7}{section*.2}%
+\contentsline {subsection}{\numberline {1.2.3}Distribución de Bernoulli}{9}{subsection.1.2.3}%
+\contentsline {subsubsection}{Distribuciones Continuas}{10}{section*.3}%
+\contentsline {subsection}{\numberline {1.2.4}Función de densidad de probabilidad}{10}{subsection.1.2.4}%
+\contentsline {subsection}{\numberline {1.2.5}Función de distribución acumulativa}{10}{subsection.1.2.5}%
+\contentsline {subsection}{\numberline {1.2.6}Distribución uniforme}{10}{subsection.1.2.6}%
+\contentsline {subsection}{\numberline {1.2.7}Distribución normal}{10}{subsection.1.2.7}%
+\contentsline {subsection}{\numberline {1.2.8}Distribución Chi-cuadrado}{10}{subsection.1.2.8}%
+\contentsline {subsection}{\numberline {1.2.9}Muestreo a partir de una distribución}{10}{subsection.1.2.9}%
+\contentsline {chapter}{\numberline {2}Descripción de distribuciones de probabilidad y distribuciones de probabilidad con variables múltiples}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Lección 3: Describir distribuciones}{12}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Valor esperado}{12}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Medidas de tendencia central}{12}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Valor esperado de una función}{12}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Suma de expectativas}{12}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Varianza}{12}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}Desviación estándar}{12}{subsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.1.7}Suma de gaussianos}{12}{subsection.2.1.7}%
+\contentsline {subsection}{\numberline {2.1.8}Normalizar una función}{12}{subsection.2.1.8}%
+\contentsline {subsection}{\numberline {2.1.9}Asimetría}{12}{subsection.2.1.9}%
+\contentsline {subsection}{\numberline {2.1.10}Curtosis}{12}{subsection.2.1.10}%
+\contentsline {subsection}{\numberline {2.1.11}Momentos de una distribución}{12}{subsection.2.1.11}%
+\contentsline {subsection}{\numberline {2.1.12}Cuantiles}{12}{subsection.2.1.12}%
+\contentsline {subsection}{\numberline {2.1.13}Gráficos de caja}{12}{subsection.2.1.13}%
+\contentsline {subsection}{\numberline {2.1.14}Visualización de datos: box-plots}{12}{subsection.2.1.14}%
+\contentsline {subsection}{\numberline {2.1.15}Estimación de densidad de núcleo}{12}{subsection.2.1.15}%
+\contentsline {subsection}{\numberline {2.1.16}Gráficos de violín}{12}{subsection.2.1.16}%
+\contentsline {subsection}{\numberline {2.1.17}Gráficos QQ}{12}{subsection.2.1.17}%
+\contentsline {section}{\numberline {2.2}Lección 4: Distribuciones de probabilidad con múltiples variables}{12}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Distribución conjunta (discreta y continua)}{12}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Distribución marginal}{12}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Distribución condicional}{12}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Covarianza de un conjunto de datos}{12}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Matriz de covarianza}{12}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Coeficiente de correlación}{12}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {2.2.7}Distribución gaussiana multivariante}{12}{subsection.2.2.7}%
+\contentsline {chapter}{\numberline {3}Muestreo y estimación puntual}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Lección 5: Población y muestra}{13}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Población y muestra}{13}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Media de la muestra}{13}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Proporción de la muestra}{13}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Varianza de la muestra}{13}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Ley de los grandes números}{13}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Teorema central del límite (discretas y continuas)}{13}{subsection.3.1.6}%
+\contentsline {section}{\numberline {3.2}Lección 6: Estimación de puntos}{13}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Estimación de puntos}{13}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Máxima verosimilitud (MLE)}{13}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Regularización}{13}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Estadística bayesiana}{13}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}MAP}{13}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Actualización de priores}{13}{subsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.2.7}Relación entre MAP, MLE y regularización}{13}{subsection.3.2.7}%
+\contentsline {chapter}{\numberline {4}Intervalos de confianza y comprobación de hipótesis}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Lección 7: Intervalos de confianza}{16}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Intervalos de confianza}{16}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Cambiar el intervalo}{16}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Margen de error}{16}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Pasos del cálculo}{16}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Cálculo del tamaño de la muestra}{16}{subsection.4.1.5}%
+\contentsline {subsection}{\numberline {4.1.6}Diferencia entre confianza y probabilidad}{16}{subsection.4.1.6}%
+\contentsline {subsection}{\numberline {4.1.7}Desviación estándar desconocida}{16}{subsection.4.1.7}%
+\contentsline {subsection}{\numberline {4.1.8}Intervalos de confianza para la proporción}{16}{subsection.4.1.8}%
+\contentsline {section}{\numberline {4.2}Lección 8: Pruebas de hipótesis}{16}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Definición de hipótesis}{16}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Errores de tipo 1 y tipo 2}{16}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Pruebas de cola derecha, cola izquierda y de dos colas}{16}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Valor p}{16}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Valores críticos}{16}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Poder de una prueba}{16}{subsection.4.2.6}%
+\contentsline {subsection}{\numberline {4.2.7}Interpretación de resultados}{16}{subsection.4.2.7}%
+\contentsline {subsection}{\numberline {4.2.8}Distribución t}{16}{subsection.4.2.8}%
+\contentsline {subsection}{\numberline {4.2.9}Pruebas t}{16}{subsection.4.2.9}%
+\contentsline {subsection}{\numberline {4.2.10}Prueba de proporciones}{16}{subsection.4.2.10}%
+\contentsline {subsection}{\numberline {4.2.11}Prueba t de dos muestras}{16}{subsection.4.2.11}%
+\contentsline {subsection}{\numberline {4.2.12}Prueba de dos muestras para proporciones}{16}{subsection.4.2.12}%
+\contentsline {subsection}{\numberline {4.2.13}Prueba t pareada}{16}{subsection.4.2.13}%
